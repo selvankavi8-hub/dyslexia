@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI-Powered Reading Assistant</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="{{ url_for('static', filename='js/script.js') }}" defer></script>
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="logo">
+            <a href="/"><strong>DyslexiaAssistant</strong></a>
+        </div>
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="/read">Read Assist</a>
+            <a href="/tools">Tools</a>
+            <a href="/about">About</a>
+            <a href="/contact">Contact</a>
+        </div>
+        <div class="accessibility-controls-mini">
+            <button id="toggle-theme" class="btn btn-secondary" aria-label="Toggle Dark Mode">🌙</button>
+        </div>
+    </nav>
+
+    <div class="container">
+        {% block content %}{% endblock %}
+    </div>
+
+    <footer>
+        <p>&copy; 2026 AI-Powered Reading Assistant for Dyslexia. Academic Project.</p>
+    </footer>
+</body>
+
+</html>

@@ -1,0 +1,127 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="reading-dashboard">
+    <aside class="controls-sidebar">
+        <h3>Adjustments</h3>
+
+        <div class="control-group">
+            <label for="font-family">Font Style</label>
+            <select id="font-family" onchange="updateFontSettings()">
+                <option value="arial">Standard (Arial)</option>
+                <option value="dyslexic">OpenDyslexic</option>
+            </select>
+        </div>
+
+        <div class="control-group">
+            <label for="font-size">Font Size (px)</label>
+            <input type="range" id="font-size" min="14" max="32" value="18" oninput="updateFontSettings()">
+        </div>
+
+        <div class="control-group">
+            <label for="line-height">Line Spacing</label>
+            <input type="range" id="line-height" min="1.0" max="3.0" step="0.1" value="1.6"
+                oninput="updateFontSettings()">
+        </div>
+
+        <div class="control-group">
+            <label for="letter-spacing">Letter Spacing</label>
+            <input type="range" id="letter-spacing" min="0" max="0.5" step="0.05" value="0.05"
+                oninput="updateFontSettings()">
+        </div>
+
+        <div class="control-group">
+            <label for="rate-control">Reading Speed</label>
+            <input type="range" id="rate-control" min="0.5" max="2" step="0.1" value="1">
+        </div>
+    </aside>
+
+    <main class="reading-area">
+        <div class="text-panel">
+            <h2>Original Text</h2>
+            <textarea id="input-text" placeholder="Paste or type text here..." rows="15"></textarea>
+            <div class="panel-actions">
+                <button class="btn" onclick="simplifyText()">✨ Simplify Text</button>
+                <button class="btn" onclick="playTTS('input-text')">🔊 Read Aloud</button>
+                <button class="btn btn-secondary" onclick="pauseTTS()">⏸️ Pause</button>
+                <button class="btn btn-secondary" onclick="stopTTS()">⏹️ Stop</button>
+            </div>
+        </div>
+
+        <div class="text-panel">
+            <h2>Simplified Output</h2>
+            <div id="simplified-text" class="output-box" contenteditable="true" aria-live="polite">
+                (Simplified text will appear here)
+            </div>
+            <div class="panel-actions">
+                <button class="btn" onclick="playTTS('simplified-text')">🔊 Read Result</button>
+            </div>
+        </div>
+    </main>
+</div>
+
+<style>
+    .reading-dashboard {
+        display: grid;
+        grid-template-columns: 250px 1fr;
+        gap: 2rem;
+    }
+
+    .controls-sidebar {
+        background: #f8f9fa;
+        padding: 1.5rem;
+        border-radius: 8px;
+        height: fit-content;
+    }
+
+    [data-theme="dark"] .controls-sidebar {
+        background: #34495e;
+    }
+
+    .control-group {
+        margin-bottom: 1.5rem;
+    }
+
+    .control-group label {
+        display: block;
+        margin-bottom: 0.5rem;
+        font-weight: bold;
+    }
+
+    .reading-area {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 2rem;
+    }
+
+    @media (max-width: 900px) {
+        .reading-area {
+            grid-template-columns: 1fr;
+        }
+
+        .reading-dashboard {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    .text-panel textarea {
+        resize: vertical;
+    }
+
+    .output-box {
+        background: var(--bg-color);
+        border: 2px solid #ddd;
+        border-radius: 5px;
+        padding: 10px;
+        min-height: 300px;
+        color: var(--text-color);
+    }
+
+    .panel-actions {
+        margin-top: 1rem;
+        display: flex;
+        gap: 0.5rem;
+        flex-wrap: wrap;
+    }
+</style>
+{% endblock %}

@@ -1,0 +1,112 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<h1>Assistive Reading Tools</h1>
+<p>Use these tools to enhance your reading experience.</p>
+
+<div class="tools-grid">
+    <div class="tool-card">
+        <h3>Reading Ruler</h3>
+        <p>Highlights a horizontal band to help focus on one line at a time.</p>
+        <button class="btn" onclick="toggleRuler()">Toggle Ruler</button>
+    </div>
+
+    <div class="tool-card">
+        <h3>Color Overlay</h3>
+        <p>Applies a tint to the screen to reduce visual stress.</p>
+        <div class="color-options">
+            <button class="color-btn" style="background: rgba(255, 255, 0, 0.2);"
+                onclick="setOverlay('rgba(255, 255, 0, 0.2)')">Yellow</button>
+            <button class="color-btn" style="background: rgba(0, 255, 255, 0.2);"
+                onclick="setOverlay('rgba(0, 255, 255, 0.2)')">Blue</button>
+            <button class="color-btn" style="background: rgba(255, 192, 203, 0.2);"
+                onclick="setOverlay('rgba(255, 192, 203, 0.2)')">Pink</button>
+            <button class="color-btn" style="background: transparent; border: 1px solid #333;"
+                onclick="setOverlay('transparent')">None</button>
+        </div>
+    </div>
+</div>
+
+<div id="reading-ruler" class="ruler" style="display: none;"></div>
+<div id="color-overlay" class="overlay"></div>
+
+<style>
+    .tools-grid {
+        display: flex;
+        gap: 2rem;
+        margin-top: 2rem;
+    }
+
+    .tool-card {
+        background: #f8f9fa;
+        padding: 2rem;
+        border-radius: 8px;
+        flex: 1;
+        text-align: center;
+    }
+
+    [data-theme="dark"] .tool-card {
+        background: #34495e;
+    }
+
+    .color-options {
+        display: flex;
+        justify-content: center;
+        gap: 10px;
+        margin-top: 1rem;
+    }
+
+    .color-btn {
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        border: none;
+        cursor: pointer;
+    }
+
+    /* Overlay & Ruler fixed elements */
+    .overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        pointer-events: none;
+        z-index: 9998;
+    }
+
+    .ruler {
+        position: fixed;
+        left: 0;
+        width: 100vw;
+        height: 60px;
+        background: rgba(255, 255, 0, 0.3);
+        border-top: 2px solid red;
+        border-bottom: 2px solid red;
+        pointer-events: none;
+        z-index: 9999;
+        display: none;
+    }
+</style>
+
+<script>
+    // Inline script for tool-specific interactions
+    function setOverlay(color) {
+        document.getElementById('color-overlay').style.backgroundColor = color;
+    }
+
+    const ruler = document.getElementById('reading-ruler');
+    let rulerActive = false;
+
+    function toggleRuler() {
+        rulerActive = !rulerActive;
+        ruler.style.display = rulerActive ? 'block' : 'none';
+    }
+
+    document.addEventListener('mousemove', (e) => {
+        if (rulerActive) {
+            ruler.style.top = (e.clientY - 30) + 'px';
+        }
+    });
+</script>
+{% endblock %}
